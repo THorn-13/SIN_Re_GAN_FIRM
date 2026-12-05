@@ -172,14 +172,32 @@ uint16_t paw3222_get_cpi(void) {
 uint8_t read_pid_paw3222(void) { return paw3222_read_reg(REG_PID1); }
 
 report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
+  static int16_t scroll_h_remainder = 0;
+  static int16_t scroll_v_remainder = 0;
+
   report_paw3222_t data = paw3222_read();
   if (data.isMotion) {
     pd_dprintf("Raw ] X: %d, Y: %d\n", data.x, data.y);
+    if (get_mods() & MOD_MASK_ALT) {
+            if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) {
+              scroll_h_remainder += x;
+              scroll_v_remainder = 0;
+              mouse_report.h = scroll_h_remainder / SCROLL_DIVISOR;
+              scroll_h_remainder -= mouse_report.h * SCROLL_DIVISOR;
+            } else {
+              scroll_v_remainder += y;
+              scroll_h_remainder = 0;
+              mouse_report.v = scroll_v_remainder / SCROLL_DIVISOR;
+              scroll_v_remainder -= mouse_report.v * SCROLL_DIVISOR;
+            }
+    } else {
+      scroll_h_remainder = 0;
+      scroll_v_remainder = 0;
 
     mouse_report.x = data.x;
     mouse_report.y = data.y;
+    }
   }
-
   return mouse_report;
 }
 
