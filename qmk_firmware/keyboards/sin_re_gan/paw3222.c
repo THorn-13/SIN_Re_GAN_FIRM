@@ -178,11 +178,20 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
     
     if (get_mods() & MOD_MASK_ALT) {
       if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) {
-        mouse_report.h = x / SCROLL_DIVISOR;
+        scroll_h_remainder += x;
+        scroll_v_remainder = 0;
+        mouse_report.h = scroll_h_remainder / SCROLL_DIVISOR;
+        scroll_h_remainder -= mouse_report.h * SCROLL_DIVISOR;
+      
       } else {
-        mouse_report.v = y / SCROLL_DIVISOR;
+        scroll_v_remainder += y;
+        scroll_h_remainder = 0;
+        mouse_report.v = scroll_v_remainder / SCROLL_DIVISOR;
+        scroll_v_remainder -= mouse_report.v * SCROLL_DIVISOR;
       }
     } else {
+      scroll_h_remainder = 0;
+      scroll_v_remainder = 0;
       mouse_report.x = data.x;
       mouse_report.y = data.y;
     }
