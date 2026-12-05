@@ -197,26 +197,3 @@ void pointing_device_driver_set_cpi(uint16_t cpi) { paw3222_set_cpi(cpi); }
 #else
 #pragma message("Auto-KDK Trackball support is disabled for this configuration.")
 #endif // AUTO_KDK_TRACKBALL_ENABLED
-
-+#include "action_util.h"
-+#define TRACKBALL_DEFAULT_SPEED_MULTIPLIER 3
-+#define TRACKBALL_SLOW_SPEED_MULTIPLIER 1
-
-report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
-  report_paw3222_t data = paw3222_read();
-  if (data.isMotion) {
-    pd_dprintf("Raw ] X: %d, Y: %d\n", data.x, data.y);
-
-+    uint8_t multiplier = (get_mods() & MOD_MASK_CTRL)
-+                             ? TRACKBALL_SLOW_SPEED_MULTIPLIER
-+                             : TRACKBALL_DEFAULT_SPEED_MULTIPLIER;
-+    int16_t x = data.x * multiplier;
-+    int16_t y = data.y * multiplier;
--    mouse_report.x = data.x * 3;
--    mouse_report.y = data.y * 3;
-+    mouse_report.x = x;
-+    mouse_report.y = y;
-  }
-
-  return mouse_report;
-}
