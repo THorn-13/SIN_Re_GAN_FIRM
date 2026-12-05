@@ -193,6 +193,46 @@ uint16_t pointing_device_driver_get_cpi(void) { return paw3222_get_cpi(); }
 
 void pointing_device_driver_set_cpi(uint16_t cpi) { paw3222_set_cpi(cpi); }
 
++#define SCROLL_DIVISOR 12
+  report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
++  static int16_t scroll_h_remainder = 0;
++  static int16_t scroll_v_remainder = 0;
+
+  report_paw3222_t data = paw3222_read();
+  if (data.isMotion) {
+    pd_dprintf("Raw ] X: %d, Y: %d\n", data.x, data.y);
+
+    uint8_t multiplier = (get_mods() & MOD_MASK_CTRL)
+                             ? TRACKBALL_SLOW_SPEED_MULTIPLIER
+                             : TRACKBALL_DEFAULT_SPEED_MULTIPLIER;
+    int16_t x = data.x * multiplier;
+    int16_t y = data.y * multiplier;
+
+    if (get_mods() & MOD_MASK_ALT) {
+      if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) {
++        scroll_h_remainder += x;
++        scroll_v_remainder = 0;
+-        mouse_report.h = x / SCROLL_DIVISOR;
++        mouse_report.h = scroll_h_remainder / SCROLL_DIVISOR;
++        scroll_h_remainder -= mouse_report.h * SCROLL_DIVISOR;
+      } else {
++        scroll_v_remainder += y;
++        scroll_h_remainder = 0;
+-        mouse_report.h = x / SCROLL_DIVISOR;
++        mouse_report.v = scroll_v_remainder / SCROLL_DIVISOR;
++        scroll_v_remainder -= mouse_report.v * SCROLL_DIVISOR;
+      }
+    } else {
++      scroll_h_remainder = 0;
++      scroll_v_remainder = 0;
+      mouse_report.x = x;
+      mouse_report.y = y;
+    }
+  }
+
+  return mouse_report;
+}
+
 #pragma message("Auto-KDK Trackball support is enabled for this configuration.")
 #else
 #pragma message("Auto-KDK Trackball support is disabled for this configuration.")
