@@ -178,9 +178,18 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
   report_paw3222_t data = paw3222_read();
   if (data.isMotion) {
     pd_dprintf("Raw ] X: %d, Y: %d\n", data.x, data.y);
+    
+    if (get_mods() & MOD_MASK_ALT) {
+      if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) {
+        mouse_report.h = x / SCROLL_DIVISOR;
+      } else {
+        mouse_report.v = y / SCROLL_DIVISOR;
+      }
+    } else {
 
     mouse_report.x = data.x;
     mouse_report.y = data.y;
+    }
   }
 
   return mouse_report;
