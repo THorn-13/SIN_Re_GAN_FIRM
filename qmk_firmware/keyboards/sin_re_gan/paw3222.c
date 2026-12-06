@@ -183,12 +183,12 @@ if (data.isMotion) {
   
    if (get_mods() & MOD_MASK_ALT) {
      if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) {
-       scroll_h_remainder += data.x;
+       scroll_h_remainder += x;
        scroll_v_remainder = 0;
        mouse_report.h = scroll_h_remainder / SCROLL_DIVISOR;
        scroll_h_remainder -= mouse_report.h * SCROLL_DIVISOR;
      } else {
-       scroll_v_remainder += data.y;
+       scroll_v_remainder += y;
        scroll_h_remainder = 0;
        mouse_report.v = scroll_v_remainder / SCROLL_DIVISOR;
        scroll_v_remainder -= mouse_report.v * SCROLL_DIVISOR;
@@ -196,8 +196,8 @@ if (data.isMotion) {
    } else {
      scroll_h_remainder = 0;
      scroll_v_remainder = 0;
-   mouse_report.x = data.x;
-   mouse_report.y = data.y;
+   mouse_report.x = x;
+   mouse_report.y = y;
   }
 }
   
