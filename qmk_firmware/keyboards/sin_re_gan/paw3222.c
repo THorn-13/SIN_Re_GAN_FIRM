@@ -44,6 +44,8 @@
 
 #define constrain(amt, low, high)                                              \
   ((amt) < (low) ? (low) : ((amt) > (high) ? (high) : (amt)))
+#define SCROLL_DIVISOR 12
+
 
 // CPI values
 enum cpi_values {
