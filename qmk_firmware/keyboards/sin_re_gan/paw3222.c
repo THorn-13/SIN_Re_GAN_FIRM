@@ -181,9 +181,9 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
     
     if (get_mods() & MOD_MASK_ALT) {
       if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) {
-        mouse_report.h = x / SCROLL_DIVISOR;
+        mouse_report.h = data.x / SCROLL_DIVISOR;
       } else {
-        mouse_report.v = y / SCROLL_DIVISOR;
+        mouse_report.v = data.y / SCROLL_DIVISOR;
       }
     } else {
 
