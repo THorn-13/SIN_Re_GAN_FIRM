@@ -186,9 +186,8 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
         mouse_report.v = data.y / SCROLL_DIVISOR;
       }
     } else {
-
-    mouse_report.x = data.x;
-    mouse_report.y = data.y;
+      mouse_report.x = data.x;
+      mouse_report.y = data.y;
     }
   }
 
