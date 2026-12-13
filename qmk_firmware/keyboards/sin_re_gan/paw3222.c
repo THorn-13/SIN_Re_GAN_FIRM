@@ -181,7 +181,7 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
   if (data.isMotion) {
     pd_dprintf("Raw ] X: %d, Y: %d\n", data.x, data.y);
     
-    if (get_mods() & MOD_MASK_ALT) {
+    uint8_t multiplier =if(get_mods() & MOD_MASK_ALT) {
       if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) {
         scroll_h_remainder += x;
         scroll_v_remainder = 0;
@@ -200,7 +200,7 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
       mouse_report.y = data.y;
     }
   }
-
+  
   return mouse_report;
 }
 
