@@ -26,7 +26,7 @@
 #include "paw3222.h"
 #include "pointing_device_internal.h"
 #include "wait.h"
-#include "action_util.h"
+#include "action_util.c"
 
 #define REG_PID1 0x00
 #define REG_PID2 0x01
