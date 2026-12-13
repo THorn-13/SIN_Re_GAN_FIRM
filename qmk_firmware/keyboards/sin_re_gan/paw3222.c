@@ -196,8 +196,8 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
     } else {
       scroll_h_remainder = 0;
       scroll_v_remainder = 0;
-       mouse_report.x = data.x;
-       mouse_report.y = data.y;
+      mouse_report.x = data.x;
+      mouse_report.y = data.y;
     }
   }
 
